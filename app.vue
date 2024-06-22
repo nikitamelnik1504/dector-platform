@@ -4,18 +4,21 @@
       <q-toolbar>
         <q-btn dense flat round icon="menu" @click="toggleLeftDrawer"/>
         <q-toolbar-title>
-          <q-avatar>
-            <img src="https://cdn.quasar.dev/logo-v2/svg/logo-mono-white.svg">
-          </q-avatar>
+<!--          <q-avatar></q-avatar>-->
           Dector Platform
         </q-toolbar-title>
       </q-toolbar>
     </q-header>
-    <q-drawer show-if-above v-model="leftDrawerOpen" side="left">
+    <q-drawer show-if-above v-model="leftDrawerOpen" width="330" side="left" class="q-px-md bg-primary">
+      <div class="drawer-menu q-pa-md full-height full-width rounded-borders">
+
+      </div>
     </q-drawer>
-    <q-page-container>
+    <q-page-container class="q-px-md">
       <NuxtPage/>
     </q-page-container>
+    <q-footer>
+    </q-footer>
   </q-layout>
 </template>
 
@@ -36,5 +39,5 @@ const toggleLeftDrawer = () => {
 </script>
 
 <style lang="sass">
-@import "@/assets/style/quasar.variables.sass"
+@import "@/assets/style/global"
 </style>
