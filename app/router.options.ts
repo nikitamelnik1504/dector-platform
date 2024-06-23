@@ -1,4 +1,6 @@
 import type {RouterConfig} from '@nuxt/schema'
+import JobTypesList from "@/pages/jobs/index.vue";
+import JobType from "@/pages/jobs/[type]/index.vue";
 
 export default <RouterConfig>{
   routes: (_routes) => [
@@ -8,13 +10,32 @@ export default <RouterConfig>{
         title: 'Jobs'
       },
       path: '/',
-      component: () => import('~/pages/jobs/index.vue').then(r => r.default || r),
+      component: JobTypesList,
       children: [
         {
-          path: '/jobs/:type/list',
-          component: () => import('~/pages/jobs/[type]/list.vue').then(r => r.default || r)
-        }
+          name: 'job-type',
+          path: '/jobs/:type',
+          component: JobType,
+          children: [
+            {
+              name: 'jobs-add',
+              path: '/jobs/:type/add',
+              component: () => import('@/pages/jobs/[type]/add.vue').then(r => r?.default || r),
+              meta: {
+                title: 'Add'
+              }
+            },
+            {
+              name: 'jobs-list',
+              path: '/jobs/:type/list',
+              component: () => import('@/pages/jobs/[type]/list.vue').then(r => r?.default || r),
+              meta: {
+                title: 'List'
+              }
+            }
+          ]
+        },
       ],
-    }
+    },
   ],
 }
