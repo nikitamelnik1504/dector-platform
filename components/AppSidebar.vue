@@ -4,7 +4,7 @@
     <div class="drawer-menu q-pa-md full-height full-width rounded-borders">
       <div class="flex column items-center menu-links">
         <router-link v-for="(route, index) in menuItems" :key="index" :to="route"
-                     class="full-width text-white q-py-sm q-px-lg q-mt-sm rounded-borders">
+                     class="full-width text-white q-py-sm q-px-lg q-mt-sm rounded-borders text-bold">
           {{ route.meta.title }}
         </router-link>
       </div>

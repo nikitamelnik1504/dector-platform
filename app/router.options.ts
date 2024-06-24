@@ -18,19 +18,19 @@ export default <RouterConfig>{
           component: JobType,
           children: [
             {
-              name: 'jobs-add',
-              path: '/jobs/:type/add',
-              component: () => import('@/pages/jobs/[type]/add.vue').then(r => r?.default || r),
-              meta: {
-                title: 'Add'
-              }
-            },
-            {
               name: 'jobs-list',
               path: '/jobs/:type/list',
               component: () => import('@/pages/jobs/[type]/list.vue').then(r => r?.default || r),
               meta: {
                 title: 'List'
+              }
+            },
+            {
+              name: 'jobs-add',
+              path: '/jobs/:type/add',
+              component: () => import('@/pages/jobs/[type]/add.vue').then(r => r?.default || r),
+              meta: {
+                title: 'Add'
               }
             }
           ]

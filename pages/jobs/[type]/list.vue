@@ -1,5 +1,4 @@
 <template>
-  <h5>List of specific job</h5>
 </template>
 
 <script setup lang="ts">
