@@ -3,6 +3,9 @@
             class="q-pt-sm q-px-md bg-primary q-pb-md">
     <div class="drawer-menu q-pa-md full-height full-width rounded-borders">
       <div class="flex column items-center menu-links">
+        <div v-show="$route.name !== 'home'" class="full-width q-pl-md q-py-sm">
+          <a href="#" @click="$router.back()" class="text-left text-white text-weight-bolder">Back</a>
+        </div>
         <router-link v-for="(route, index) in menuItems" :key="index" :to="route"
                      class="full-width text-white q-py-sm q-px-lg q-mt-sm rounded-borders text-bold">
           {{ route.meta.title }}
@@ -67,9 +70,9 @@ function buildMenu() {
       case 'job-type':
         const jobTypes = useState('job-types');
         for (const jobType of jobTypes.value) {
-          let jobTypeRoute = childRoutes[0];
+          let jobTypeRoute = Object.assign({}, childRoutes[0]);
           jobTypeRoute.params = {
-            type: jobType.id
+            'job_type': jobType.id
           };
           jobTypeRoute.meta = {
             title: jobType.name
