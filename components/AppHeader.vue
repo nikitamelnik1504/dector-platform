@@ -4,7 +4,9 @@
       <q-btn dense flat round icon="menu" @click="toggleLeftDrawer"/>
       <q-toolbar-title>
         <!--          <q-avatar></q-avatar>-->
-        Dector Platform
+        <router-link :to="{ name: 'home' }" class="text-white" style="text-decoration: none">
+          Dector Platform
+        </router-link>
       </q-toolbar-title>
     </q-toolbar>
   </q-header>

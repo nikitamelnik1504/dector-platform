@@ -1,7 +1,7 @@
 <template>
   <q-table
       class="bg-transparent text-white shadow-0 full-width loading q-table--dark"
-      :rows="tableRows"
+      :rows="data !== null ? data : []"
       :columns="tableColumns"
       row-key="name"
       dark
@@ -46,10 +46,22 @@ const tableColumns = [
   },
 ];
 
-const tableRows = [
-  {id: 1, title: 'KIA Proposal', status: 'Pending', createDate: '2024-06-24'},
-  {id: 2, title: 'BMW M3-M5 Check', status: 'Done', createDate: '2024-06-24'},
-];
+const config = useRuntimeConfig();
+
+const queues = (await useFetch(config.public.dectorBaseUrl + '/user/queues', {
+  mode: "cors",
+  query: {
+    userId: useState('dector-user'),
+  }
+})).data;
+
+const { data } = (await useFetch(config.public.dectorBaseUrl + '/queue/jobs', {
+  mode: "cors",
+  query: {
+    userId: useState('dector-user'),
+    queueId: queues.value ? queues.value[0] : null, // @todo Implement a multiple Queues for a single user in 2.0.0.
+  }
+}));
 
 useTitle('List');
 </script>

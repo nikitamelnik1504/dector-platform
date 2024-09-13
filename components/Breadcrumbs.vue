@@ -20,7 +20,7 @@ function buildBreadcrumbs() {
 
   for (const route of routes) {
     if (route.name === 'job-type') {
-      const currentJobType = jobTypes.value.find(o => o.id === useRoute().params.type);
+      const currentJobType = jobTypes.value.find(o => o.id === useRoute().params.job_type);
       route.meta.title = currentJobType.name;
     }
   }

@@ -67,9 +67,9 @@ function buildMenu() {
       case 'job-type':
         const jobTypes = useState('job-types');
         for (const jobType of jobTypes.value) {
-          let jobTypeRoute = childRoutes[0];
+          let jobTypeRoute = Object.assign({}, childRoutes[0]);
           jobTypeRoute.params = {
-            type: jobType.id
+            'job_type': jobType.id
           };
           jobTypeRoute.meta = {
             title: jobType.name

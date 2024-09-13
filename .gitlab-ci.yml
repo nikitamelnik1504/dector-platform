@@ -18,7 +18,7 @@ production_build:
     - docker build -t registry.gitlab.com/scfw2/dector-platform .
     - docker push registry.gitlab.com/scfw2/dector-platform
   only:
-    - 0.1.0
+    - 0.2.0
 
 production_deploy:
   stage: deploy
@@ -33,6 +33,6 @@ production_deploy:
   script:
     - ssh ${REMOTE_USER}@${REMOTE_HOST} "cd /var/www;docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD;docker compose up dector-platform --build -d;docker logout"
   only:
-    - 0.1.0
+    - 0.2.0
   dependencies:
     - production_build
