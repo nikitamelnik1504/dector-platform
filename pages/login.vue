@@ -1,31 +1,46 @@
 <template>
     <div class="login-page">
       <div class="header">
-        <div class="logo-box">
-          <!-- <img src="/dector-logo.svg" alt="Dector Platform" class="logo" /> -->
-          <span class="platform-name">Dector Platform</span>
-        </div>
+        <span class="platform-name">Dector Platform</span>
       </div>
-      <div class="center-content">
-        <h1 class="title">Log in</h1>
-        <div class="q-gutter-md">
+  
+      <!-- Зменшуємо відстань між "Log in" і картою: робимо margin-bottom меншим -->
+      <h1 class="title">Log in</h1>
+  
+      <q-card class="login-card q-card text-white" bordered>
+        <q-card-section class="card-section">
+          <!-- Збільшимо відстань між цим текстом і формою через стилі нижче -->
           <p class="subtitle">Login to get access to the main functionality of the Dector Platform</p>
-          <q-form @submit.prevent="handleLogin" class="login-form">
-            <label class="field-label">Email</label>
-            <q-input standout="bg-teal text-white" v-model="email" type="email" label="Email" required/>
-
-            <input v-model="email" type="email" class="input-field" required />
+          <q-form @submit.prevent="handleLogin" class="q-gutter-md form-content">
+            <!-- Зменшуємо відстань між написами над інпутами та самими інпутами через margin -->
+            <p class="field-caption">Email</p>
+            <q-input
+              v-model="email"
+              filled
+              outlined
+              dense
+              class="auth-input"
+              required
+            />
   
-            <label class="field-label">Password</label>
-            <input v-model="password" type="password" class="input-field" required />
+            <p class="field-caption">Password</p>
+            <q-input
+              v-model="password"
+              filled
+              outlined
+              dense
+              class="auth-input"
+              type="password"
+              required
+            />
   
-            <div class="buttons-row">
+            <div class="row justify-between items-center buttons-row-mod">
               <button type="button" class="text-button">Forgot the password</button>
-              <button type="submit" class="action-button">Login</button>
+              <q-btn type="submit" label="Login" class="login-button" />
             </div>
           </q-form>
-        </div>
-      </div>
+        </q-card-section>
+      </q-card>
     </div>
   </template>
   
@@ -65,3 +80,4 @@
   };
   </script>
   
+ 
