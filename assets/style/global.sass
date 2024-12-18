@@ -2,7 +2,6 @@
 @import "fonts"
 @import "variables"
 
-// Існуючі глобальні стилі
 .drawer-menu
   border: solid 1px #303030
 
@@ -17,7 +16,6 @@
 .footer-block
   border: solid 1px $secondary
   border-bottom: none
-
   p
     font-size: 12px
 
@@ -26,10 +24,8 @@
 
 .q-table--dark
   font-weight: 700
-
   .q-table__bottom
     border-color: #303030
-
   td,tr,th
     border-color: #303030
     font-weight: 700
@@ -43,7 +39,6 @@
     font-weight: 600
 
 .q-btn
-  background: #303030
   &:before
     box-shadow: none
 
@@ -58,7 +53,6 @@
   &:after
     border-color: #303030
 
-// Додаємо стилі логіну
 .login-page
   background: #191919
   width: 100vw
@@ -66,79 +60,41 @@
   position: relative
   color: #fff
   font-family: sans-serif
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
 
 .header
   position: absolute
   top: 20px
   left: 20px
-
-.logo-box
   display: flex
   align-items: center
-
-.logo
-  height: 24px
-  margin-right: 8px
 
 .platform-name
   font-size: 16px
   color: #fff
-  font-weight: 500
-
-.center-content
-  display: flex
-  flex-direction: column
-  justify-content: center
-  align-items: center
-  height: 100%
+  font-weight: 600
 
 .title
-  margin: 0
-  font-size: 20px
+  font-size: 32px
   font-weight: 600
   text-align: center
-.q-gutter-md
+  margin-bottom: 0px !important
+
+.login-card
   background: #232323
-  padding: 30px 30px
-  border-radius: 6px
-  width: 500px
-
-
+  width: 600px
+  .q-card__section
+    padding: 20px 30px
 
 .subtitle
   text-align: center
   color: #ccc
-  font-size: 14px
+  font-size: 16px
+  margin-bottom: 40px !important
   margin: 10px 0 20px 0
-
-.login-form
-  display: flex
-  flex-direction: column
-
-.field-label
-  font-size: 14px
-  margin-bottom: 5px
-  font-weight: 500
-  color: #fff
-
-.input-field
-  background: #2c2c2c
-  color: #fff
-  border: 1px solid #303030
-  height: 40px
-  font-size: 14px
-  margin-bottom: 20px
-  padding: 0 10px
-  box-sizing: border-box
-
-.input-field:focus
-  outline: none
-  border-color: #505050
-
-.buttons-row
-  display: flex
-  justify-content: space-between
-  align-items: center
 
 .text-button
   background: none
@@ -147,18 +103,42 @@
   font-size: 14px
   cursor: pointer
   text-decoration: none
+  &:hover
+    text-decoration: underline
 
-.text-button:hover
-  text-decoration: underline
+.auth-input
+  &.q-field
+    .q-field__control
+      background: #2c2c2c
+      border: 1px solid #303030
+      font-size: 16px
 
-.action-button
-  background: #303030
-  border: none
+    .q-field__native
+      color: #fff
+      font-size: 16px
+
+  &.q-field--focused
+    .q-field__control
+      border-color: #505050
+
+.login-button
+  background: #303030 !important
+  color: #fff !important
+  font-size: 14px !important
+  &:hover
+    background: #505050 !important
+
+.field-caption
   color: #fff
-  font-size: 14px
-  padding: 8px 16px
-  cursor: pointer
-  border-radius: 2px
+  font-size: 16px
+  font-weight: 500
+  margin-bottom: 5px
 
-.action-button:hover
-  background: #505050
+.form-content.q-gutter-md
+  gap: 15px
+
+.buttons-row-mod
+    margin-top: 16px
+
+.login-button
+    font-size: 16px !important
