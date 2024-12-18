@@ -2,7 +2,7 @@
 // @ts-ignore
 export default defineNuxtConfig({
   devtools: {enabled: true},
-  modules: ["nuxt-quasar-ui", "@kgierke/nuxt-basic-auth"],
+  modules: ["nuxt-quasar-ui"],
   quasar: {
     sassVariables: "assets/style/quasar.variables.sass",
   },
@@ -11,14 +11,8 @@ export default defineNuxtConfig({
       dectorBaseUrl: process.env.DECTOR_BASE_URL,
     }
   },
-  basicAuth: {
-    enabled: true,
-    users: [
-      {
-        username: "admin",
-        password: "dector2024",
-      },
-    ],
+  router: {
+    middleware: ['auth'],
   },
   compatibilityDate: "2024-09-13"
 })

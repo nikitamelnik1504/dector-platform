@@ -1,0 +1,13 @@
+[
+  {
+    "email": "dector@gmail.com",
+    "password": "dector2025",
+    "dectorId": "edf58461-ed13-480b-ad9e-8a0e03278cb8",
+    "accessToken": "56fdcb67b13394dc77b5db96838392d68088a4205bdeb4023cc25b4b92e3e95f4f6b722637fd19d0e98b2d8a6374e6cdcf4f8f77081363421bb3437289f17093"
+  },
+  {
+    "email": "admin@gmail.com",
+    "password": "1111",
+    "dectorId": "edf58461-ed13-480b-ad9e-8a0e03278cb8"
+  }
+]
