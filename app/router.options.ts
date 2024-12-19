@@ -6,6 +6,7 @@ import DectorJobList from "~/pages/[job-type]/job/list.vue";
 import DectorJobAdd from "~/pages/[job-type]/job/add.vue";
 import DectorSourceList from "~/pages/[job-type]/source/index.vue";
 import DectorDestinationList from "~/pages/[job-type]/destination/index.vue";
+import LoginPage from "~/pages/login.vue";
 
 export default <RouterConfig>{
   routes: (_routes) => [
@@ -66,6 +67,14 @@ export default <RouterConfig>{
           ]
         },
       ],
+    },
+    {
+      name: 'login',
+      path: '/login',
+      component: LoginPage,
+      meta: {
+        title: 'Login',
+      },
     },
   ],
 }

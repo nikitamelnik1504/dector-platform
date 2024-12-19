@@ -16,7 +16,6 @@
 .footer-block
   border: solid 1px $secondary
   border-bottom: none
-
   p
     font-size: 12px
 
@@ -25,10 +24,8 @@
 
 .q-table--dark
   font-weight: 700
-
   .q-table__bottom
     border-color: #303030
-
   td,tr,th
     border-color: #303030
     font-weight: 700
@@ -42,7 +39,6 @@
     font-weight: 600
 
 .q-btn
-  background: #303030
   &:before
     box-shadow: none
 
@@ -56,3 +52,93 @@
     border-color: #303030
   &:after
     border-color: #303030
+
+.login-page
+  background: #191919
+  width: 100vw
+  height: 100vh
+  position: relative
+  color: #fff
+  font-family: sans-serif
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+
+.header
+  position: absolute
+  top: 20px
+  left: 20px
+  display: flex
+  align-items: center
+
+.platform-name
+  font-size: 16px
+  color: #fff
+  font-weight: 600
+
+.title
+  font-size: 32px
+  font-weight: 600
+  text-align: center
+  margin-bottom: 0px !important
+
+.login-card
+  background: #232323
+  width: 600px
+  .q-card__section
+    padding: 20px 30px
+
+.subtitle
+  text-align: center
+  color: #ccc
+  font-size: 16px
+  margin-bottom: 40px !important
+  margin: 10px 0 20px 0
+
+.text-button
+  background: none
+  border: none
+  color: #ccc
+  font-size: 14px
+  cursor: pointer
+  text-decoration: none
+  &:hover
+    text-decoration: underline
+
+.auth-input
+  &.q-field
+    .q-field__control
+      background: #2c2c2c
+      border: 1px solid #303030
+      font-size: 16px
+
+    .q-field__native
+      color: #fff
+      font-size: 16px
+
+  &.q-field--focused
+    .q-field__control
+      border-color: #505050
+
+.login-button
+  background: #303030 !important
+  color: #fff !important
+  font-size: 14px !important
+  &:hover
+    background: #505050 !important
+
+.field-caption
+  color: #fff
+  font-size: 16px
+  font-weight: 500
+  margin-bottom: 5px
+
+.form-content.q-gutter-md
+  gap: 15px
+
+.buttons-row-mod
+    margin-top: 16px
+
+.login-button
+    font-size: 16px !important
