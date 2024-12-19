@@ -55,6 +55,7 @@
   const password = ref('');
   let auth;
   
+
   onMounted(() => {
     const nuxtApp = useNuxtApp();
     auth = nuxtApp.$auth; 
@@ -65,13 +66,10 @@
       alert('Auth is not ready');
       return;
     }
-  
     const success = await auth.login(email.value, password.value);
-  
     if (success) {
       await auth.ensureUser();
-      const jobTypes = await useJobTypes();
-      console.log('Job types after login:', jobTypes);
+      await useJobTypes();
       const redirectUrl = decodeURIComponent(route.query.redirect || "/");
       router.replace(redirectUrl);
     } else {
