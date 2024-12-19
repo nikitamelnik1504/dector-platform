@@ -1,27 +1,18 @@
-import { useJobTypes } from '~/composables/useJobTypes';
-
 export default defineNuxtRouteMiddleware(async (to, from) => {
   const userState = useState('user', () => null);
-  const nuxtApp = useNuxtApp();
-  const { $auth } = nuxtApp;
-  if (!await $auth.isAuthenticated() && to.path !== '/login') {
-    const redirectUrl = encodeURIComponent(to.fullPath);
-    return navigateTo(`/login?redirect=${redirectUrl}`);
-  }
-  if (await $auth.isAuthenticated()) {
-      if(!userState.value){
-        await $auth.ensureUser();
+  const { $auth } = useNuxtApp();
 
-        const jobTypes = await useJobTypes();
-        console.log(jobTypes);
+  const isAuth = await $auth.isAuthenticated();
 
-      } 
-      if (to.path === '/login') {
-        const route = useRoute();
-        const redirectUrl = decodeURIComponent(route.query.redirect || "/");
-        return navigateTo(redirectUrl);
-      }
-  }else if (!await $auth.isAuthenticated()) {
-        userState.value = null;
-  }
+  if (!isAuth && to.path !== '/login')
+    return navigateTo(`/login?redirect=${encodeURIComponent(to.fullPath)}`);
+
+  if (!isAuth && to.path === '/login')
+    userState.value = null;
+
+  if (isAuth && !userState.value)
+    await $auth.ensureUser();
+
+  if (isAuth && to.path === '/login')
+    return navigateTo(decodeURIComponent(useRoute().query.redirect || "/"));
 });

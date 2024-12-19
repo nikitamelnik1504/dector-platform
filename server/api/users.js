@@ -5,64 +5,70 @@ import crypto from 'crypto';
 
 const usersFilePath = path.resolve('server/users.json');
 
-const generateToken = () => {
-  return crypto.randomBytes(64).toString('hex');
-};
+const generateToken = () => crypto.randomBytes(64).toString('hex');
 
 const getUserByToken = async (token) => {
-  const data = await fs.readFile(usersFilePath, 'utf-8');
-  const users = JSON.parse(data);
-  return users.find((user) => user.accessToken === token);
+  try {
+    const data = await fs.readFile(usersFilePath, 'utf-8');
+    const users = JSON.parse(data);
+    return users.find((user) => user.accessToken === token) || null;
+  } catch (error) {
+    console.error('Error reading users file:', error);
+    throw new Error('Failed to fetch users');
+  }
 };
 
 export default defineEventHandler(async (event) => {
-  const method = event.req.method;
+  const { method } = event.req;
 
-  if (method === 'GET') {
-    const token = event.req.headers['authorization']?.split(' ')[1];
+  switch (method) {
+    case 'GET': {
+      const token = event.req.headers['authorization']?.split(' ')[1];
+      if (!token) return { success: false, message: 'No token provided' };
 
-    if (token) {
       const user = await getUserByToken(token);
-      if (user) {
-        return {
-          success: true,
-          user: {
-            email: user.email,
-            dectorId: user.dectorId,
-            accessToken: user.accessToken
+      return user
+        ? {
+            success: true,
+            user: {
+              email: user.email,
+              dectorId: user.dectorId,
+              accessToken: user.accessToken,
+            },
           }
-        };
-      }
-      return { success: false, message: 'User not found' };
+        : { success: false, message: 'User not found' };
     }
-    return { success: false, message: 'No token provided' };
-  } else if (method === 'POST') {
-    const { email, password } = await readBody(event);
-    const users = JSON.parse(await fs.readFile(usersFilePath, 'utf-8'));
 
-    const user = users.find((user) => user.email === email && user.password === password);
+    case 'POST': {
+      const { email, password } = await readBody(event);
+      if (!email || !password)
+        return { success: false, message: 'Email and password are required' };
 
-    if (user) {
-      if (!user.accessToken) {
-        const newToken = generateToken();
-        user.accessToken = newToken;
+      try {
+        const users = JSON.parse(await fs.readFile(usersFilePath, 'utf-8'));
+        const user = users.find(
+          (u) => u.email === email && u.password === password
+        );
 
-        await fs.writeFile(usersFilePath, JSON.stringify(users, null, 2));
+        if (!user) return { success: false, message: 'Invalid email or password' };
+
+        if (!user.accessToken) {
+          user.accessToken = generateToken();
+          await fs.writeFile(usersFilePath, JSON.stringify(users, null, 2));
+        }
 
         return {
           success: true,
-          accessToken: newToken
+          accessToken: user.accessToken,
         };
+      } catch (error) {
+        console.error('Error handling login:', error);
+        return { success: false, message: 'Failed to process login' };
       }
-
-      return {
-        success: true,
-        accessToken: user.accessToken
-      };
     }
-    return { success: false, message: 'Invalid email or password' };
-  } else {
-    event.res.statusCode = 405;
-    return { success: false, message: 'Method not allowed' };
+
+    default:
+      event.res.statusCode = 405;
+      return { success: false, message: 'Method not allowed' };
   }
 });

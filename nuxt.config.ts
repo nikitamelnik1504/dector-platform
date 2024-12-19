@@ -12,7 +12,7 @@ export default defineNuxtConfig({
     }
   },
   router: {
-    middleware: ['auth'],
+    middleware: ['auth', 'jobs']
   },
   compatibilityDate: "2024-09-13"
 })

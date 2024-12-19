@@ -17,7 +17,6 @@ useHead({
 });
 
 const user = useState('user');
-
 </script>
 <style lang="sass">
 @import "@/assets/style/global"
